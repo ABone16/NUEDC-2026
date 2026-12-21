@@ -1,0 +1,14 @@
+# PlatformIO build output
+.pio/
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SolidWorks temporary lock files
+~$*
