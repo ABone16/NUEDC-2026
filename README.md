@@ -10,9 +10,10 @@
 </p>
 <p align="center">
   <a href="C题_基于无线通信的数字钥匙实验系统.pdf">C 题原文</a> ·
+  <a href="#目录说明">目录</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#模拟调试">模拟调试</a> ·
-  <a href="#模型与资料">项目资料</a>
+  <a href="#模型与资料">资料</a>
 </p>
 <br>
 <p align="center">
@@ -60,6 +61,30 @@ ID 匹配且距离不超过 200 cm 时，蜂鸣器持续鸣叫。进入开锁区
 ### 门锁固件流程图
 
 ![门锁固件接收 ESP-NOW 身份帧和 UWB 定位帧，判断区域后控制双屏、语音、LED 与蜂鸣器](docs/images/代码功能实现图.png)
+
+## 目录说明
+
+### 固件与调试工具
+
+| 工程名称 | 路径与用途 |
+| --- | --- |
+| 智能门锁 | [`arduino-esp32s3-peripherals/`](arduino-esp32s3-peripherals/)<br>解析 UWB 定位帧、核对身份，控制双屏、语音、LED 和蜂鸣器 |
+| 数字钥匙 | [`arduino-esp32s3-beacon/`](arduino-esp32s3-beacon/)<br>读取拨码 ID，驱动数码管并通过 ESP-NOW 发送 ID |
+| 显示测试 | [`arduino-esp32s3-74HC595_4Digit_Display/`](arduino-esp32s3-74HC595_4Digit_Display/)<br>独立检查四位数码管的 74HC595 接线、段码和位选 |
+| 模拟基站 | [`esp32c3-anchor-simulator/`](esp32c3-anchor-simulator/)<br>在网页上设置距离和角度，由 ESP32-C3 通过串口发送定位帧 |
+| 电脑调试 | [`anchor_simulator.py`](arduino-esp32s3-peripherals/anchor_simulator.py)<br>门锁工程内的 Python 模拟器，可发送心跳帧和定位帧 |
+
+### 文档、模型与赛题
+
+| 资料 | 路径与内容 |
+| --- | --- |
+| 技术文档 | [`docs/`](docs/)<br>C 题文字版、系统设计说明、基站与信标通信协议、设计报告信息采集清单 |
+| 项目图片 | [`docs/images/`](docs/images/)<br>项目封面、门锁成品照、UWB 模块图和门锁固件流程图 |
+| C 题模型 | [`UWB_Models/`](UWB_Models/)<br>基站与钥匙外壳的 SolidWorks 零件和装配体 |
+| 商家资料 | [`UWB商家资料.zip`](UWB商家资料.zip)<br>UWB 模块规格书、例程、驱动和演示资料 |
+| C 题原文 | [`C题_基于无线通信的数字钥匙实验系统.pdf`](C题_基于无线通信的数字钥匙实验系统.pdf)<br>根目录下的官方赛题 PDF，`docs/` 内也有一份副本 |
+| H 题模型 | [`赛前押题H题模型/`](赛前押题H题模型/)<br>赛前设计的结构模型及《车载平衡滚球运动控制系统》赛题 PDF |
+| 全部赛题 | [`2026年全国大学生电子设计竞赛赛题（完整版）/`](2026年全国大学生电子设计竞赛赛题（完整版）/)<br>A～H 题官方赛题、题目列表及 D 题附图 |
 
 ## 快速开始
 
